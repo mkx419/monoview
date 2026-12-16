@@ -1,0 +1,28 @@
+[package]
+name = "monoview"
+version = "0.1.0"
+authors = ["mkx419 <mkx419@gmail.com>"]
+edition = "2024"
+description = "Simple single-window WebView runner for Python powered by wry and tao"
+readme = "README.md"
+homepage = "https://github.com/mkx419/monoview"
+repository = "https://github.com/mkx419/monoview.git"
+license = "MIT"
+
+[lib]
+name = "monoview"
+crate-type = ["cdylib"]
+
+[dependencies]
+dirs = "7.0.0"
+open = "5.4.5"
+pyo3 = { version = "0.29.0", features = ["abi3-py311", "experimental-inspect"] }
+tao = "0.38.0"
+url = "2.5.9"
+wry = "0.58.2"
+
+[target."cfg(unix)".dependencies]
+signal-hook = "0.4.6"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_System_Console"] }
