@@ -1,8 +1,8 @@
 #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
 compile_error!("monoview only supports Windows, macOS, and Linux");
 
-mod runner;
 mod signal;
+mod viewer;
 
 use pyo3::prelude::*;
 
@@ -22,7 +22,7 @@ mod monoview {
         window::WindowSizeConstraints,
     };
 
-    use crate::runner::{Config, DownloadConflict, ExternalLinks, parse_http_url};
+    use crate::viewer::{Config, DownloadConflict, ExternalLinks, parse_http_url};
 
     #[pymodule_init]
     fn init(m: &Bound<'_, PyModule>) -> PyResult<()> {
@@ -267,7 +267,7 @@ mod monoview {
         )?;
 
         let interrupted = py
-            .detach(|| crate::runner::show(config))
+            .detach(|| crate::viewer::show(config))
             .map_err(PyRuntimeError::new_err)?;
 
         if interrupted {

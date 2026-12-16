@@ -3,7 +3,7 @@ import sys
 from typing import Any, cast
 
 from monoview._monoview import show_url as _show_native
-from monoview._runner import INTERRUPT_EXIT_CODE
+from monoview._viewer import INTERRUPT_EXIT_CODE
 
 
 def _parse_size_pair(value: Any) -> tuple[int | None, int | None] | None:  # noqa: ANN401

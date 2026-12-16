@@ -94,7 +94,7 @@ def test_subprocess_show_url_passes_payload(monkeypatch: pytest.MonkeyPatch) -> 
     fake_proc.returncode = 0
     fake_proc.communicate.return_value = ("", "")
     popen_mock = MagicMock(return_value=fake_proc)
-    monkeypatch.setattr("monoview._runner.subprocess.Popen", popen_mock)
+    monkeypatch.setattr("monoview._viewer.subprocess.Popen", popen_mock)
 
     monoview.show_url(
         "http://127.0.0.1:8000",
@@ -120,7 +120,7 @@ def test_subprocess_show_url_propagates_error(monkeypatch: pytest.MonkeyPatch) -
     fake_proc.returncode = 1
     fake_proc.communicate.return_value = ("", "boom\n")
     monkeypatch.setattr(
-        "monoview._runner.subprocess.Popen", MagicMock(return_value=fake_proc)
+        "monoview._viewer.subprocess.Popen", MagicMock(return_value=fake_proc)
     )
 
     with pytest.raises(RuntimeError, match="boom"):
@@ -134,7 +134,7 @@ def test_subprocess_show_url_propagates_keyboard_interrupt(
     fake_proc.returncode = 130
     fake_proc.communicate.return_value = ("", "")
     monkeypatch.setattr(
-        "monoview._runner.subprocess.Popen", MagicMock(return_value=fake_proc)
+        "monoview._viewer.subprocess.Popen", MagicMock(return_value=fake_proc)
     )
 
     with pytest.raises(KeyboardInterrupt):

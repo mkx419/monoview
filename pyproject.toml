@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 dynamic = ["version"]
 name = "monoview"
-description = "Simple single-window WebView runner for Python powered by wry and tao"
+description = "Simple single-window WebView viewer for Python powered by wry and tao"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

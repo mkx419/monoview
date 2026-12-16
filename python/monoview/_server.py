@@ -14,7 +14,7 @@ from threading import Thread
 from typing import Any, Unpack
 from urllib.parse import quote, unquote, urlsplit
 
-from monoview._runner import Options, show_url
+from monoview._viewer import Options, show_url
 
 if sys.version_info >= (3, 12):
     from typing import override
